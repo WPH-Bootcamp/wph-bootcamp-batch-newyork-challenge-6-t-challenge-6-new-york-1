@@ -1,3 +1,5 @@
+import { BookManagement } from '../types';
+import { bookCollection } from '../data/books';
 // Tugas 3: Implementasikan fungsi-fungsi manajemen buku
 
 // Fungsi addBook
@@ -6,7 +8,7 @@
 // Fungsi ini tidak mengembalikan nilai (void)
 // Petunjuk: pikirkan bagaimana cara menambahkan buku ke array yang sudah disediakan
 
-function addBook(book: BookManagement): void {
+export function addBook(book: BookManagement): void {
   if (!book.title || !book.author || !book.publicationYear) {
     console.log('Data buku tidak lengkap');
     return;
@@ -22,7 +24,7 @@ function addBook(book: BookManagement): void {
 // Fungsi ini tidak mengembalikan nilai (void)
 // Petunjuk: pikirkan cara menampilkan data buku dengan format yang mudah dibaca
 
-function listBooks(): void {
+export function listBooks(): void {
   if (bookCollection.length === 0) {
     console.log('Belum ada buku di dalam list');
     return;
@@ -36,7 +38,6 @@ function listBooks(): void {
       publicationYear : ${book.publicationYear}`);
   });
 }
-listBooks();
 
 // Fungsi searchBook
 // Fungsi ini digunakan untuk mencari buku berdasarkan judul
@@ -45,7 +46,7 @@ listBooks();
 // Petunjuk: jika parameter title diberikan, cari buku yang cocok
 //           jika tidak diberikan, tampilkan semua buku atau berikan informasi yang sesuai
 
-function searchBook(title?: string): void {
+export function searchBook(title?: string): void {
   if (!title || title.trim() === '') {
     console.log('Masukkan judul buku yang anda cari');
     return;
@@ -67,5 +68,5 @@ function searchBook(title?: string): void {
       author         :${book.author}
       publicationYear:${book.publicationYear}`);
   });
+  searchBook();
 }
-searchBook();

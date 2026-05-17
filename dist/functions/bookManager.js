@@ -1,4 +1,9 @@
 "use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.addBook = addBook;
+exports.listBooks = listBooks;
+exports.searchBook = searchBook;
+const books_1 = require("../data/books");
 // Tugas 3: Implementasikan fungsi-fungsi manajemen buku
 // Fungsi addBook
 // Fungsi ini digunakan untuk menambahkan buku baru ke dalam koleksi
@@ -10,7 +15,7 @@ function addBook(book) {
         console.log('Data buku tidak lengkap');
         return;
     }
-    bookCollection.push(book);
+    books_1.bookCollection.push(book);
     console.log(`Buku ${book.title} Berhasil ditambahkan`);
 }
 // console.log(bookCollection);
@@ -20,12 +25,12 @@ function addBook(book) {
 // Fungsi ini tidak mengembalikan nilai (void)
 // Petunjuk: pikirkan cara menampilkan data buku dengan format yang mudah dibaca
 function listBooks() {
-    if (bookCollection.length === 0) {
+    if (books_1.bookCollection.length === 0) {
         console.log('Belum ada buku di dalam list');
         return;
     }
     console.log('Daftar Buku');
-    bookCollection.forEach((book, index) => {
+    books_1.bookCollection.forEach((book, index) => {
         console.log(`
       Buku ke-${index + 1}
       title           : ${book.title}
@@ -33,7 +38,6 @@ function listBooks() {
       publicationYear : ${book.publicationYear}`);
     });
 }
-listBooks();
 // Fungsi searchBook
 // Fungsi ini digunakan untuk mencari buku berdasarkan judul
 // Parameter title bersifat opsional (bisa ada atau tidak)
@@ -45,7 +49,7 @@ function searchBook(title) {
         console.log('Masukkan judul buku yang anda cari');
         return;
     }
-    const result = bookCollection.filter((book) => book.title?.toLowerCase().includes(title.toLowerCase()));
+    const result = books_1.bookCollection.filter((book) => book.title?.toLowerCase().includes(title.toLowerCase()));
     if (result.length === 0) {
         console.log(`Buku dengan judul ${title} tidak ditemukan`);
         return;
@@ -58,5 +62,5 @@ function searchBook(title) {
       author         :${book.author}
       publicationYear:${book.publicationYear}`);
     });
+    searchBook();
 }
-searchBook();
